@@ -1,4 +1,4 @@
-/* home-ui 1.2.0 · the shared look of the home apps
+/* home-ui 1.2.1 · the shared look of the home apps
    This may be a copy inside an app. Don't edit a copy: change it in the home-ui repo, then update the copy.
    Everything is in a cascade layer, so an app's own (unlayered) styles always win over it. */
 
@@ -51,7 +51,7 @@
 }
 
 /* dark: neutral charcoal, so photos and charts keep their colours. The series are their own steps of the light hues,
-   kept apart for colour-blind readers too: don't just lighten them. */
+   kept apart for colour-blind readers too, in order 1 to 6 and as 1, 3, 4, 5, 2: don't just lighten them. */
 :root[data-theme="dark"] {
   color-scheme: dark;
   --page: #171616;
@@ -75,12 +75,12 @@
   --good-bg: rgba(125, 189, 133, .17);
   --warn-bg: rgba(224, 168, 74, .17);
   --crit-bg: rgba(240, 133, 125, .16);
-  --series-1: #e0733a;
-  --series-2: #a35f8f;
-  --series-3: #1fae90;
-  --series-4: #a5801c;
-  --series-5: #dd6484;
-  --series-6: #6383dc;
+  --series-1: #df7842;
+  --series-2: #9a5b8d;
+  --series-3: #18b193;
+  --series-4: #a97e0a;
+  --series-5: #ea6682;
+  --series-6: #5c81dd;
   --shadow: none;
   --pop: 0 12px 32px rgba(0, 0, 0, .5), 0 0 0 1px rgba(255, 252, 248, .15);
   --backdrop: rgba(0, 0, 0, .6);
