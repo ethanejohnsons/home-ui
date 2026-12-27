@@ -1,4 +1,4 @@
-/* home-ui 1.2.1 · the shared look of the home apps
+/* home-ui 1.2.2 · the shared look of the home apps
    This may be a copy inside an app. Don't edit a copy: change it in the home-ui repo, then update the copy.
    Everything is in a cascade layer, so an app's own (unlayered) styles always win over it. */
 
@@ -132,7 +132,7 @@ summary:hover { color: var(--text); }
 .ui-nav a { padding: 5px 0; border-bottom: 2px solid transparent; color: var(--text-2); text-decoration: none; white-space: nowrap; transition: color .12s; }
 .ui-nav a:focus-visible { outline-offset: -2px; }
 .ui-nav a:hover { color: var(--text); }
-.ui-nav a:is([aria-current], .on) { color: var(--text); border-bottom-color: var(--ink); }
+.ui-nav a:is([aria-current]:not([aria-current="false"]), .on) { color: var(--text); border-bottom-color: var(--ink); }
 .ui-tools { display: flex; align-items: center; gap: 12px; margin-left: auto; color: var(--muted); font-size: 12.5px; }
 
 /* ---------- page ---------- */

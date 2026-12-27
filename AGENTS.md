@@ -37,7 +37,7 @@ and draw again when `data-theme` changes.
 The first line of a copy says its version. In the app's folder, on a branch:
 
 ```sh
-OWNER=$(gh repo view --json owner -q .owner.login) VERSION=v1.2.1 TO=public   # TO: where the app keeps them
+OWNER=$(gh repo view --json owner -q .owner.login) VERSION=v1.2.2 TO=public   # TO: where the app keeps them
 for f in home-ui.css home-ui-icons.css home-ui-theme.js; do
   gh api -H "Accept: application/vnd.github.raw" "repos/$OWNER/home-ui/contents/$f?ref=$VERSION" > "$TO/$f.new" && mv "$TO/$f.new" "$TO/$f"
 done
@@ -50,7 +50,7 @@ It uses your own GitHub sign-in, once, on your computer. The app's build and ser
 1. Change the CSS, and show anything new in `index.html`.
 2. `python3 check.py`: text contrast in both themes, the demo's icon list, version numbers.
 3. Look at `index.html` in light, in dark, and narrow.
-4. Raise the version in the first line of all three files and in the command above, commit, and tag it (`git tag v1.2.1`). Renaming or removing a class or token
+4. Raise the version in the first line of all three files and in the command above, commit, and tag it (`git tag v1.2.2`). Renaming or removing a class or token
    is a new major version.
 5. Update the apps that want it, each in its own pull request.
 
