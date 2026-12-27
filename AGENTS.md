@@ -2,7 +2,7 @@
 
 ## The rules of the look
 
-- Warm paper page, off-white cards with a hairline and small corners. No gradients, glows or big shadows.
+- Warm paper page, off-white cards with a hairline and small corners; in dark, neutral charcoal. No gradients, glows or big shadows.
 - Serif for titles, names and big numbers. The system sans for everything else. No web fonts, nothing from the internet.
 - Colour means something: status, a chart series, or the one accent. Buttons and chosen things are ink, not a colour.
 - Status always comes with an icon or a dot, and words.
@@ -34,7 +34,7 @@ and draw again when `data-theme` changes.
 The first line of a copy says its version. In the app's folder, on a branch:
 
 ```sh
-OWNER=$(gh repo view --json owner -q .owner.login) VERSION=v1.0.0 TO=public   # TO: where the app keeps them
+OWNER=$(gh repo view --json owner -q .owner.login) VERSION=v1.1.0 TO=public   # TO: where the app keeps them
 for f in home-ui.css home-ui-icons.css; do
   gh api -H "Accept: application/vnd.github.raw" "repos/$OWNER/home-ui/contents/$f?ref=$VERSION" > "$TO/$f.new" && mv "$TO/$f.new" "$TO/$f"
 done

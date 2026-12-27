@@ -1,11 +1,11 @@
-/* home-ui 1.0.0 · the shared look of the home apps
+/* home-ui 1.1.0 · the shared look of the home apps
    This may be a copy inside an app. Don't edit a copy: change it in the home-ui repo, then update the copy.
    Everything is in a cascade layer, so an app's own (unlayered) styles always win over it. */
 
 @layer home-ui {
 
 /* ---------- tokens ----------
-   Light is "paper", and the default. Dark is the same paper at night, only with <html data-theme="dark">: it never
+   Light is "paper", and the default. Dark is "graphite", only with <html data-theme="dark">: it never
    follows the system by itself.
    An app sets --mark (the square by its name) and --page-width in its own styles. */
 :root {
@@ -50,23 +50,24 @@
   --mono: ui-monospace, "SF Mono", "Cascadia Mono", "Liberation Mono", monospace;
 }
 
-/* dark, a first draft: only when chosen */
+/* dark: neutral charcoal, so photos and charts keep their colours. The series are their own steps of the light hues,
+   kept apart for colour-blind readers too: don't just lighten them. */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --page: #17130e;
-  --panel: #211c15;
-  --panel-2: #2e281e;
-  --field: #1b1711;
-  --border: rgba(255, 238, 205, .17);
-  --line: rgba(255, 238, 205, .11);
-  --hover: rgba(255, 238, 205, .07);
-  --axis: #5d5341;
-  --track: #383022;
-  --text: #f2ece0;
-  --text-2: #cbc1af;
-  --muted: #a69b87;
-  --ink: #f2ece0;
-  --on-ink: #1f1b16;
+  --page: #171616;
+  --panel: #212020;
+  --panel-2: #302e2e;
+  --field: #1b1a1a;
+  --border: rgba(255, 252, 248, .15);
+  --line: rgba(255, 252, 248, .1);
+  --hover: rgba(255, 252, 248, .07);
+  --axis: #5b5957;
+  --track: #393736;
+  --text: #eeeeea;
+  --text-2: #c4c3be;
+  --muted: #9d9c96;
+  --ink: #eeeeea;
+  --on-ink: #1b1a1a;
   --accent: #e27a45;
   --good: #7dbd85;
   --warn: #e0a84a;
@@ -74,14 +75,14 @@
   --good-bg: rgba(125, 189, 133, .17);
   --warn-bg: rgba(224, 168, 74, .17);
   --crit-bg: rgba(240, 133, 125, .16);
-  --series-1: #e27a45;
-  --series-2: #c47bb0;
-  --series-3: #2aae94;
-  --series-4: #d6b23f;
-  --series-5: #e58aa2;
-  --series-6: #7f9be6;
+  --series-1: #e0733a;
+  --series-2: #a35f8f;
+  --series-3: #1fae90;
+  --series-4: #a5801c;
+  --series-5: #dd6484;
+  --series-6: #6383dc;
   --shadow: none;
-  --pop: 0 12px 32px rgba(0, 0, 0, .5), 0 0 0 1px rgba(255, 238, 205, .17);
+  --pop: 0 12px 32px rgba(0, 0, 0, .5), 0 0 0 1px rgba(255, 252, 248, .15);
   --backdrop: rgba(0, 0, 0, .6);
 }
 

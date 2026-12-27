@@ -36,7 +36,7 @@ def contrast(a, b):
 for name, t in ("light", light), ("dark", {**light, **dark}):
     pairs = [(f, b, 4.5) for f in ("--text", "--text-2", "--muted", "--good", "--warn", "--crit") for b in ("--page", "--panel", "--field")]
     pairs += [("--on-ink", "--ink", 4.5), ("--text-2", "--panel-2", 4.5), ("--accent", "--page", 3), ("--accent", "--panel", 3)]
-    pairs += [(f"--series-{n}", "--panel", 3) for n in (1, 2, 3, 5, 6)]
+    pairs += [(f"--series-{n}", "--panel", 3) for n in (1, 2, 3, 5, 6) + ((4,) if name == "dark" else ())]
     for fg, bg, least in pairs:
         got = contrast(rgb(t[fg]), rgb(t[bg]))
         if got < least:
