@@ -18,10 +18,7 @@
   .icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 12px; font-size: 12px; color: var(--text-2); }
   .icons span { display: flex; align-items: center; gap: 8px; }
 </style>
-<script>
-  const pick = localStorage.getItem("home-ui-theme")
-  if (pick) document.documentElement.dataset.theme = pick
-</script>
+<script src="home-ui-theme.js"></script>
 </head>
 <body>
 <header class="ui-bar">
@@ -30,7 +27,7 @@
     <a href="#type" aria-current="page">Type</a><a href="#colour">Colour</a><a href="#buttons">Buttons</a><a href="#forms">Forms</a><a href="#data">Data</a><a href="#status">Status</a><a href="#icons">Icons</a>
   </nav>
   <div class="ui-tools">
-    <div class="ui-seg" id="theme" role="group" aria-label="Theme"><button data-v="">Light</button><button data-v="dark">Dark</button></div>
+    <button type="button" class="ui-btn quiet ui-theme" aria-label="Switch between light and dark"><i class="ui-icon theme" aria-hidden="true"></i></button>
   </div>
 </header>
 
@@ -117,15 +114,7 @@
 <div class="ui-toast" id="toast" role="status" hidden>Saved</div>
 
 <script>
-  const $ = (s) => document.querySelector(s), root = document.documentElement
-  const mark = () => document.querySelectorAll("#theme button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === (root.dataset.theme || "")))
-  $("#theme").onclick = (e) => {
-    const v = e.target.dataset.v
-    if (v === undefined) return
-    if (v) { root.dataset.theme = v; localStorage.setItem("home-ui-theme", v) } else { delete root.dataset.theme; localStorage.removeItem("home-ui-theme") }
-    mark()
-  }
-  mark()
+  const $ = (s) => document.querySelector(s)
   $("#open").onclick = () => $("#dialog").showModal()
   document.querySelectorAll("[data-close]").forEach((b) => (b.onclick = () => $("#dialog").close()))
   $("#save").onclick = () => { $("#dialog").close(); $("#toast").hidden = false; setTimeout(() => ($("#toast").hidden = true), 1800) }

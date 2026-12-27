@@ -7,24 +7,27 @@
 - Colour means something: status, a chart series, or the one accent. Buttons and chosen things are ink, not a colour.
 - Status always comes with an icon or a dot, and words.
 - Line icons, not emoji, in the interface. Emoji that are part of the content are fine.
-- Light is the default. Dark only shows when `<html data-theme="dark">` is set; it never follows the system by itself.
+- Every app has the light and dark switch, last in its bar. Light is the default, and dark only shows once someone chooses it: it
+  never follows the system by itself. Screens with a look of their own, like wall displays, keep it and get no switch.
 
 ## Add it to an app
 
 1. Copy the files in, at a version (below), next to the app's own stylesheet.
-2. Load `home-ui.css`, then `home-ui-icons.css` if wanted, then the app's stylesheet.
+2. Load `home-ui.css`, then `home-ui-icons.css`, then the app's stylesheet.
    With a bundler, import them in that order. In a single-file page, paste them into a `<style>` of their own.
-3. Delete from the app's stylesheet what the kit now does: its colours, fonts, buttons, fields, bar. Everything in the kit is
+3. Load `home-ui-theme.js` in `<head>` with a plain `<script src>` (not `defer`, not bundled: a dark page would flash light first), and
+   put its button, from the top of that file, last in `.ui-tools`. It does the rest. Remove any theme code the app had.
+4. Delete from the app's stylesheet what the kit now does: its colours, fonts, buttons, fields, bar. Everything in the kit is
    in `@layer home-ui`, so **any rule left in the app wins**, even a bare `button { … }`. If a part looks wrong, look
    there first.
-4. Use the tokens (`var(--panel)`, `var(--text-2)`, …) for whatever stays. No colours of the app's own, except in charts.
-5. Set the app's square in its stylesheet: `:root { --mark: var(--series-3); }`. Also `--page-width` if 1160px isn't right.
-6. Look at every page, at phone width too, and in dark if the app offers it.
+5. Use the tokens (`var(--panel)`, `var(--text-2)`, …) for whatever stays. No colours of the app's own, except in charts.
+6. Set the app's square in its stylesheet: `:root { --mark: var(--series-3); }`. Also `--page-width` if 1160px isn't right.
+7. Look at every page in light and in dark, at phone width too.
 
 An app that makes many plain `<button>`s and `<input>`s can put `class="ui-auto"` on `<body>` instead of giving each a class.
 
 The icons and `Content-Security-Policy`: they're `data:` pictures, so a page with a policy needs `img-src 'self' data:`.
-`home-ui.css` itself needs nothing.
+`home-ui.css` and `home-ui-theme.js` need nothing more. Without the icons, leave the `<i>` out of the switch: it shows its name instead.
 
 Charts drawn from script should read the tokens (`getComputedStyle(document.documentElement).getPropertyValue("--series-1")`)
 and draw again when `data-theme` changes.
@@ -34,8 +37,8 @@ and draw again when `data-theme` changes.
 The first line of a copy says its version. In the app's folder, on a branch:
 
 ```sh
-OWNER=$(gh repo view --json owner -q .owner.login) VERSION=v1.1.0 TO=public   # TO: where the app keeps them
-for f in home-ui.css home-ui-icons.css; do
+OWNER=$(gh repo view --json owner -q .owner.login) VERSION=v1.2.0 TO=public   # TO: where the app keeps them
+for f in home-ui.css home-ui-icons.css home-ui-theme.js; do
   gh api -H "Accept: application/vnd.github.raw" "repos/$OWNER/home-ui/contents/$f?ref=$VERSION" > "$TO/$f.new" && mv "$TO/$f.new" "$TO/$f"
 done
 ```
@@ -47,7 +50,7 @@ It uses your own GitHub sign-in, once, on your computer. The app's build and ser
 1. Change the CSS, and show anything new in `index.html`.
 2. `python3 check.py`: text contrast in both themes, the demo's icon list, version numbers.
 3. Look at `index.html` in light, in dark, and narrow.
-4. Raise the version in the first line of both CSS files, commit, and tag it (`git tag v1.1.0`). Renaming or removing a class or token
+4. Raise the version in the first line of all three files and in the command above, commit, and tag it (`git tag v1.2.0`). Renaming or removing a class or token
    is a new major version.
 5. Update the apps that want it, each in its own pull request.
 

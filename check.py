@@ -46,11 +46,11 @@ for name, t in ("light", light), ("dark", {**light, **dark}):
         if got < 4.5:
             bad.append(f"{name}: --text on --{level}-bg is {got:.2f}")
 
-versions = {f: re.search(r"home-ui (\d+\.\d+\.\d+)", (here / f).read_text())[1] for f in ("home-ui.css", "home-ui-icons.css")}
+versions = {f: re.search(r"home-ui (\d+\.\d+\.\d+)", (here / f).read_text())[1] for f in ("home-ui.css", "home-ui-icons.css", "home-ui-theme.js")}
 if len(set(versions.values())) != 1:
     bad.append(f"versions differ: {versions}")
 
-names = re.findall(r"\.ui-icon\.([\w-]+) \{ --icon", (here / "home-ui-icons.css").read_text())
+names = re.findall(r"^\.ui-icon\.([\w-]+)(?:,.*)? \{ --icon", (here / "home-ui-icons.css").read_text(), re.M)
 if f'"{" ".join(names)}"' not in (here / "index.html").read_text():
     bad.append(f"the demo page's list of icons should be: {' '.join(names)}")
 
