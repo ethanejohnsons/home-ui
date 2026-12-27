@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>home-ui</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="home-ui.css">
+<link rel="stylesheet" href="home-ui-icons.css">
+<style>
+  section { margin-top: 40px; }
+  section > h2 { margin-bottom: 14px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 22px; font-weight: 400; }
+  .stack { display: grid; gap: 14px; justify-items: start; }
+  .stack > :is(.ui-progress, .ui-callout, .ui-empty, .ui-table, .ui-list, .ui-stats) { width: 100%; }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; }
+  .swatches div { font-size: 12px; color: var(--text-2); }
+  .swatches i { display: block; height: 44px; margin-bottom: 4px; border: 1px solid var(--border); border-radius: var(--radius); }
+  .icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 12px; font-size: 12px; color: var(--text-2); }
+  .icons span { display: flex; align-items: center; gap: 8px; }
+</style>
+<script>
+  const pick = localStorage.getItem("home-ui-theme")
+  if (pick) document.documentElement.dataset.theme = pick
+</script>
+</head>
+<body>
+<header class="ui-bar">
+  <a class="ui-brand" href="#">Home UI</a>
+  <nav class="ui-nav" aria-label="Sections">
+    <a href="#type" aria-current="page">Type</a><a href="#colour">Colour</a><a href="#buttons">Buttons</a><a href="#forms">Forms</a><a href="#data">Data</a><a href="#status">Status</a><a href="#icons">Icons</a>
+  </nav>
+  <div class="ui-tools">
+    <div class="ui-seg" id="theme" role="group" aria-label="Theme"><button data-v="">Light</button><button data-v="dark">Dark</button></div>
+  </div>
+</header>
+
+<main class="ui-page">
+  <div class="ui-head">
+    <div><h1>Every part, on one page</h1><p class="ui-sub">Paper by day, the same paper by night. Colour is kept for meaning.</p></div>
+    <button class="ui-btn primary" id="open"><i class="ui-icon plus" aria-hidden="true"></i>Open a dialog</button>
+  </div>
+
+  <div class="ui-card"><div class="ui-stats">
+    <div class="ui-stat">Lookups today<b>105k</b>2,570 names</div>
+    <div class="ui-stat">People<b>1,734</b>in the tree</div>
+    <div class="ui-stat">Saved<b>12%</b>this month</div>
+    <div class="ui-stat">Waiting<b>28</b>files</div>
+  </div></div>
+
+  <section id="type"><h2>Type</h2>
+    <div class="ui-grid">
+      <article class="ui-card"><header><div><h2>A card title</h2><p class="ui-note">A note says what it covers</p></div><button class="ui-btn icon" aria-label="Copy"><i class="ui-icon copy" aria-hidden="true"></i></button></header>
+        <p>Titles and big numbers are serif. Everything else is the system sans. <a href="#type">A link</a>, <code>some code</code> and a key: <kbd>/</kbd></p></article>
+      <article class="ui-card stack"><h1>Heading 1</h1><h2>Heading 2</h2><h3>Heading 3</h3><span class="ui-kicker">A kicker names a group</span><p class="ui-sub">.ui-sub, second to the text</p><p class="ui-note">.ui-note, smaller and quieter</p></article>
+    </div>
+  </section>
+
+  <section id="colour"><h2>Colour</h2><div class="swatches" id="swatches"></div></section>
+
+  <section id="buttons"><h2>Buttons</h2>
+    <div class="ui-card stack">
+      <div class="ui-row"><button class="ui-btn primary">Primary</button><button class="ui-btn">Plain</button><button class="ui-btn quiet">Quiet</button><button class="ui-btn danger">Delete</button><button class="ui-btn small">Small</button><button class="ui-btn icon" aria-label="Refresh"><i class="ui-icon refresh" aria-hidden="true"></i></button><button class="ui-btn link">Link</button></div>
+      <div class="ui-row"><button class="ui-btn primary" disabled><i class="ui-icon refresh spin" aria-hidden="true"></i>Working…</button><button class="ui-btn" disabled>Disabled</button></div>
+      <div class="ui-seg" role="group" aria-label="Range"><button>Month</button><button aria-pressed="true">Quarter</button><button>Year</button></div>
+      <div class="ui-auto ui-row"><button class="primary">Bare, in .ui-auto</button><button>Plain</button><input type="text" placeholder="A bare field" style="width:200px"></div>
+    </div>
+  </section>
+
+  <section id="forms"><h2>Forms</h2>
+    <div class="ui-card">
+      <div class="ui-form">
+        <label class="ui-field">Name<input class="ui-input" value="Summer at the lake"></label>
+        <label class="ui-field">Kind<select class="ui-input"><option>Photo print</option><option>Film</option></select></label>
+        <label class="ui-field">Date<input class="ui-input" type="date" value="1994-08-05"></label>
+        <label class="ui-field">Search<input class="ui-input" type="search" placeholder="Find something"></label>
+        <label class="ui-field ui-wide">Notes<textarea class="ui-input" rows="2" placeholder="Optional"></textarea></label>
+        <label class="ui-field">Disabled<input class="ui-input" disabled value="Not now"></label>
+        <label class="ui-field">Range<input type="range"></label>
+      </div>
+      <div class="ui-row" style="margin-top:14px;gap:10px 20px">
+        <label class="ui-check"><input type="checkbox" checked>Checkbox</label><label class="ui-check"><input type="radio" checked>Radio</label><label class="ui-check"><input class="ui-switch" type="checkbox" role="switch" checked>Switch</label><label class="ui-check"><input class="ui-switch" type="checkbox" role="switch">Off</label>
+      </div>
+    </div>
+  </section>
+
+  <section id="data"><h2>Data</h2>
+    <div class="ui-grid">
+      <div class="ui-card"><div class="ui-scroll"><table class="ui-table"><thead><tr><th>Name</th><th>Kind</th><th class="num">Size</th></tr></thead><tbody><tr><td>lake.jpg</td><td>Photo</td><td class="num">2.1 MB</td></tr><tr><td>wedding.mkv</td><td>Film</td><td class="num">4.8 GB</td></tr><tr><td>letter.tif</td><td>Scan</td><td class="num">38 MB</td></tr></tbody></table></div></div>
+      <div class="ui-card stack">
+        <div class="ui-legend"><span><i class="ui-swatch" style="--c:var(--series-1)"></i>Prints</span><span><i class="ui-swatch" style="--c:var(--series-3)"></i>Film</span><span><i class="ui-swatch" style="--c:var(--series-6)"></i>Scans</span></div>
+        <div class="ui-progress"><i style="width:64%"></i></div><div class="ui-progress" style="--fill:var(--series-3)"><i style="width:35%"></i></div>
+        <ul class="ui-list"><li><span class="ui-grow">A row in a list</span><span class="ui-tag">tag</span></li><li><span class="ui-grow">Another</span><button class="ui-btn small">Edit</button></li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="status"><h2>Status</h2>
+    <div class="ui-grid">
+      <div class="ui-card stack">
+        <div class="ui-row"><span class="ui-status good"><i class="ui-icon good" aria-hidden="true"></i>On track</span><span class="ui-status warn"><i class="ui-icon warn" aria-hidden="true"></i>Watch</span><span class="ui-status crit"><i class="ui-icon crit" aria-hidden="true"></i>Over</span><span class="ui-status"><i class="ui-icon info" aria-hidden="true"></i>Note</span></div>
+        <div class="ui-row"><span class="ui-chip"><i class="ui-dot good"></i>Live</span><span class="ui-chip"><i class="ui-dot warn"></i>Slow</span><span class="ui-chip"><i class="ui-dot crit"></i>Down</span><span class="ui-chip"><i class="ui-dot"></i>Off</span></div>
+        <div class="ui-empty">Nothing here yet</div>
+      </div>
+      <div class="ui-card stack"><div class="ui-callout">A plain callout</div><div class="ui-callout good">That worked</div><div class="ui-callout warn">Have a look at this</div><div class="ui-callout crit">That didn't work</div></div>
+      <div class="ui-card"><details open><summary>More</summary><p class="ui-sub">Folded away until it's wanted.</p></details><ul class="ui-menu" style="margin-top:14px;max-width:220px"><li><button class="on">Chosen</button></li><li><button>Another choice</button></li></ul></div>
+    </div>
+  </section>
+
+  <section id="icons"><h2>Icons</h2><div class="icons" id="iconList"></div></section>
+</main>
+
+<dialog class="ui-dialog" id="dialog" aria-labelledby="dt">
+  <header><h2 id="dt">A dialog</h2><button class="ui-btn icon" data-close aria-label="Close"><i class="ui-icon x" aria-hidden="true"></i></button></header>
+  <div class="ui-body"><label class="ui-field">Name<input class="ui-input"></label></div>
+  <footer><button class="ui-btn quiet" data-close>Cancel</button><button class="ui-btn primary" id="save">Save</button></footer>
+</dialog>
+<div class="ui-toast" id="toast" role="status" hidden>Saved</div>
+
+<script>
+  const $ = (s) => document.querySelector(s), root = document.documentElement
+  const mark = () => document.querySelectorAll("#theme button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === (root.dataset.theme || "")))
+  $("#theme").onclick = (e) => {
+    const v = e.target.dataset.v
+    if (v === undefined) return
+    if (v) { root.dataset.theme = v; localStorage.setItem("home-ui-theme", v) } else { delete root.dataset.theme; localStorage.removeItem("home-ui-theme") }
+    mark()
+  }
+  mark()
+  $("#open").onclick = () => $("#dialog").showModal()
+  document.querySelectorAll("[data-close]").forEach((b) => (b.onclick = () => $("#dialog").close()))
+  $("#save").onclick = () => { $("#dialog").close(); $("#toast").hidden = false; setTimeout(() => ($("#toast").hidden = true), 1800) }
+  for (const c of "page panel panel-2 field track axis text text-2 muted ink accent good warn crit series-1 series-2 series-3 series-4 series-5 series-6".split(" ")) {
+    const d = document.createElement("div"), i = document.createElement("i")
+    i.style.background = `var(--${c})`; d.append(i, `--${c}`); $("#swatches").append(d)
+  }
+  for (const name of "lock refresh search sliders plus minus x check left right up down arrow edit trash copy link eye table chart person folder folder-open file image film sun moon good warn crit info".split(" ")) {
+    const s = document.createElement("span"), i = document.createElement("i")
+    i.className = `ui-icon ${name}`; s.append(i, name); $("#iconList").append(s)
+  }
+</script>
+</body>
+</html>
