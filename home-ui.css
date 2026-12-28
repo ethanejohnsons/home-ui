@@ -1,4 +1,4 @@
-/* home-ui 1.2.2 · the shared look of the home apps
+/* home-ui 1.3.0 · the shared look of the home apps
    This may be a copy inside an app. Don't edit a copy: change it in the home-ui repo, then update the copy.
    Everything is in a cascade layer, so an app's own (unlayered) styles always win over it. */
 
@@ -133,6 +133,12 @@ summary:hover { color: var(--text); }
 .ui-nav a:focus-visible { outline-offset: -2px; }
 .ui-nav a:hover { color: var(--text); }
 .ui-nav a:is([aria-current]:not([aria-current="false"]), .on) { color: var(--text); border-bottom-color: var(--ink); }
+/* With the popover attribute, the pages move into a drawer on phones, opened by a button at the start of the bar:
+     <button type="button" class="ui-btn icon ui-nav-open" popovertarget="nav" aria-label="Pages"><i class="ui-icon menu" aria-hidden="true"></i></button>
+     <nav class="ui-nav" id="nav" popover aria-label="Pages">…</nav>
+   On wide screens they stay in the bar. An icon in a link only shows in the drawer. */
+.ui-nav[popover] { position: static; inset: auto; width: auto; height: auto; margin: 0; padding: 0; border: 0; background: none; color: inherit; }
+.ui-nav-open { display: none; }
 .ui-tools { display: flex; align-items: center; gap: 12px; margin-left: auto; color: var(--muted); font-size: 12.5px; }
 
 /* ---------- page ---------- */
@@ -236,6 +242,11 @@ summary:hover { color: var(--text); }
 /* ---------- over the page ---------- */
 dialog.ui-dialog { width: min(560px, 100vw - 24px); max-height: calc(100dvh - 40px); padding: 0; border: 0; border-radius: var(--radius-pop); background: var(--panel); color: var(--text); box-shadow: var(--pop); }
 dialog.ui-dialog::backdrop { background: var(--backdrop); }
+/* dialogs and toasts ease in and out. An app that removes a dialog from the page should wait .2s after close(). */
+dialog.ui-dialog, dialog.ui-dialog::backdrop { transition: opacity .18s ease-out, transform .18s ease-out, overlay .18s allow-discrete, display .18s allow-discrete; }
+dialog.ui-dialog:not([open]) { opacity: 0; transform: translateY(6px) scale(.985); }
+dialog.ui-dialog:not([open])::backdrop { opacity: 0; }
+@starting-style { dialog.ui-dialog[open] { opacity: 0; transform: translateY(14px) scale(.97); } dialog.ui-dialog[open]::backdrop { opacity: 0; } }
 .ui-dialog header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 18px 22px 12px; border-bottom: 1px solid var(--line); }
 .ui-dialog h2 { font-size: 20px; }
 .ui-dialog .ui-body { padding: 16px 22px; }
@@ -243,9 +254,12 @@ dialog.ui-dialog::backdrop { background: var(--backdrop); }
 .ui-menu { margin: 0; padding: 5px; list-style: none; border-radius: var(--radius-pop); background: var(--panel); box-shadow: var(--pop); }
 .ui-menu :is(a, button) { display: block; width: 100%; min-height: 0; padding: 6px 9px; border: 0; border-radius: var(--radius); background: none; color: var(--text); font-size: 13px; text-align: left; text-decoration: none; }
 .ui-menu :is(a, button):is(:hover, .on, [aria-selected="true"]) { background: var(--hover); }
-.ui-toast { position: fixed; z-index: 30; left: 50%; bottom: max(24px, env(safe-area-inset-bottom)); transform: translateX(-50%); max-width: min(520px, 100vw - 32px); padding: 8px 14px; border-radius: var(--radius); background: var(--ink); color: var(--on-ink); font-size: 12.5px; font-weight: 500; box-shadow: var(--pop); }
+.ui-toast { position: fixed; z-index: 30; left: 50%; bottom: max(24px, env(safe-area-inset-bottom)); transform: translateX(-50%); max-width: min(520px, 100vw - 32px); padding: 8px 14px; border-radius: var(--radius); background: var(--ink); color: var(--on-ink); font-size: 12.5px; font-weight: 500; box-shadow: var(--pop); transition: opacity .18s ease-out, translate .18s ease-out, display .18s allow-discrete; }
+.ui-toast[hidden] { opacity: 0; translate: 0 8px; }
+@starting-style { .ui-toast:not([hidden]) { opacity: 0; translate: 0 12px; } }
 
 /* ---------- small screens ---------- */
+@media (min-width: 761px) { .ui-nav[popover] a > :is(.ui-icon, svg) { display: none; } }
 @media (max-width: 760px) {
   .ui-bar { flex-wrap: wrap; padding: 10px 16px 0; }
   .ui-bar:not(:has(.ui-nav)) { padding-bottom: 10px; }
@@ -254,6 +268,21 @@ dialog.ui-dialog::backdrop { background: var(--backdrop); }
   .ui-theme:has(.ui-icon)::after { content: none; }
   .ui-nav { order: 9; width: 100%; margin-top: 4px; }
   .ui-nav a { padding: 9px 0; }
+  .ui-bar:has(.ui-nav[popover]) { flex-wrap: nowrap; gap: 0 6px; padding-bottom: 10px; }
+  .ui-nav-open { display: inline-flex; margin-left: -11px; }
+  .ui-nav[popover] {
+    position: fixed; inset: 0 auto 0 0; flex-direction: column; gap: 0; width: min(300px, 84vw); height: 100dvh; max-height: none; margin: 0; overflow: hidden auto;
+    padding: max(14px, env(safe-area-inset-top)) 10px max(14px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+    background: var(--panel); color: var(--text); box-shadow: var(--pop); transform: translateX(-100%); transition: transform .18s ease-out, overlay .18s allow-discrete, display .18s allow-discrete;
+  }
+  .ui-nav[popover]:not(:popover-open) { display: none; }
+  .ui-nav[popover]:popover-open { transform: none; }
+  @starting-style { .ui-nav[popover]:popover-open { transform: translateX(-100%); } }
+  .ui-nav[popover]::backdrop { background: var(--backdrop); opacity: 0; transition: opacity .18s, overlay .18s allow-discrete, display .18s allow-discrete; }
+  .ui-nav[popover]:popover-open::backdrop { opacity: 1; }
+  @starting-style { .ui-nav[popover]:popover-open::backdrop { opacity: 0; } }
+  .ui-nav[popover] a { display: flex; align-items: center; gap: 14px; min-height: 48px; padding: 6px 12px; border: 0; border-radius: var(--radius); font-size: 16px; }
+  .ui-nav[popover] a:is([aria-current]:not([aria-current="false"]), .on) { background: var(--panel-2); font-weight: 500; }
   .ui-page { padding: 20px 16px 48px; }
   .ui-card { padding: 16px; }
   h1 { font-size: 28px; }
@@ -265,6 +294,6 @@ dialog.ui-dialog::backdrop { background: var(--backdrop); }
   :where(.ui-btn, .ui-auto button):where(.icon) { width: 38px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, ::before, ::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  *, ::before, ::after, ::backdrop { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
 }

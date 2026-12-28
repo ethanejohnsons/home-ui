@@ -24,6 +24,9 @@
 6. Set the app's square in its stylesheet: `:root { --mark: var(--series-3); }`. Also `--page-width` if 1160px isn't right.
 7. Look at every page in light and in dark, at phone width too.
 
+With more than three or four pages, give the nav `id="nav" popover` and put a `.ui-nav-open` button before the name (the markup is by `.ui-nav[popover]` in
+`home-ui.css`): on phones the pages move into a drawer on the left. `home-ui-theme.js` closes it when a page is picked. Without `popover`, a nav stays a row that scrolls.
+
 An app that makes many plain `<button>`s and `<input>`s can put `class="ui-auto"` on `<body>` instead of giving each a class.
 
 The icons and `Content-Security-Policy`: they're `data:` pictures, so a page with a policy needs `img-src 'self' data:`.
@@ -37,7 +40,7 @@ and draw again when `data-theme` changes.
 The first line of a copy says its version. In the app's folder, on a branch:
 
 ```sh
-OWNER=$(gh repo view --json owner -q .owner.login) VERSION=v1.2.2 TO=public   # TO: where the app keeps them
+OWNER=$(gh repo view --json owner -q .owner.login) VERSION=v1.3.0 TO=public   # TO: where the app keeps them
 for f in home-ui.css home-ui-icons.css home-ui-theme.js; do
   gh api -H "Accept: application/vnd.github.raw" "repos/$OWNER/home-ui/contents/$f?ref=$VERSION" > "$TO/$f.new" && mv "$TO/$f.new" "$TO/$f"
 done
@@ -50,7 +53,7 @@ It uses your own GitHub sign-in, once, on your computer. The app's build and ser
 1. Change the CSS, and show anything new in `index.html`.
 2. `python3 check.py`: text contrast in both themes, the demo's icon list, version numbers.
 3. Look at `index.html` in light, in dark, and narrow.
-4. Raise the version in the first line of all three files and in the command above, commit, and tag it (`git tag v1.2.2`). Renaming or removing a class or token
+4. Raise the version in the first line of all three files and in the command above, commit, and tag it (`git tag v1.3.0`). Renaming or removing a class or token
    is a new major version.
 5. Update the apps that want it, each in its own pull request.
 
