@@ -4,6 +4,7 @@
 
 - Warm paper page, off-white cards with a hairline and small corners; in dark, neutral charcoal. No gradients, glows or big shadows.
 - Serif for titles, names and big numbers. The system sans for everything else. No web fonts, nothing from the internet.
+- Cards have 4px corners (`--radius`); buttons, fields and choices are rounder (`--radius-btn`), but not pills.
 - Colour means something: status, a chart series, or the one accent. Buttons and chosen things are ink, not a colour.
 - Status always comes with an icon or a dot, and words.
 - Line icons, not emoji, in the interface. Emoji that are part of the content are fine.
@@ -26,6 +27,13 @@
 
 With more than three or four pages, give the nav `id="nav" popover` and put a `.ui-nav-open` button before the name (the markup is by `.ui-nav[popover]` in
 `home-ui.css`): on phones the pages move into a drawer on the left. `home-ui-theme.js` closes it when a page is picked. Without `popover`, a nav stays a row that scrolls.
+Start each link with an icon (`<i class="ui-icon chart" aria-hidden="true"></i>`): it shows in the drawer and in the bar. All of them or none.
+
+Things that aren't pages, such as settings, can go in a `.ui-menu` with `popover`, opened by a button in `.ui-tools` (the markup is by `.ui-menu[popover]`
+in `home-ui.css`). It holds links or buttons with an icon and a label, a `.ui-kicker` to name a group, and `<hr>` between groups.
+
+An icon's name is a class, so an app shouldn't style classes of its own with these names: `lock`, `refresh`, `menu`, `calendar`, `phone`, `target` and the
+rest, listed at the end of `index.html`. 1.4.0 added `users shield spark question dumbbell calendar phone bell plug upload target`. For one person, use `person`.
 
 An app that makes many plain `<button>`s and `<input>`s can put `class="ui-auto"` on `<body>` instead of giving each a class.
 
@@ -40,7 +48,7 @@ and draw again when `data-theme` changes.
 The first line of a copy says its version. In the app's folder, on a branch:
 
 ```sh
-OWNER=$(gh repo view --json owner -q .owner.login) VERSION=v1.3.0 TO=public   # TO: where the app keeps them
+OWNER=$(gh repo view --json owner -q .owner.login) VERSION=v1.4.0 TO=public   # TO: where the app keeps them
 for f in home-ui.css home-ui-icons.css home-ui-theme.js; do
   gh api -H "Accept: application/vnd.github.raw" "repos/$OWNER/home-ui/contents/$f?ref=$VERSION" > "$TO/$f.new" && mv "$TO/$f.new" "$TO/$f"
 done
@@ -53,7 +61,7 @@ It uses your own GitHub sign-in, once, on your computer. The app's build and ser
 1. Change the CSS, and show anything new in `index.html`.
 2. `python3 check.py`: text contrast in both themes, the demo's icon list, version numbers.
 3. Look at `index.html` in light, in dark, and narrow.
-4. Raise the version in the first line of all three files and in the command above, commit, and tag it (`git tag v1.3.0`). Renaming or removing a class or token
+4. Raise the version in the first line of all three files and in the command above, commit, and tag it (`git tag v1.4.0`). Renaming or removing a class or token
    is a new major version.
 5. Update the apps that want it, each in its own pull request.
 
