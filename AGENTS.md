@@ -33,7 +33,8 @@ Things that aren't pages, such as settings, can go in a `.ui-menu` with `popover
 in `home-ui.css`). It holds links or buttons with an icon and a label, a `.ui-kicker` to name a group, and `<hr>` between groups.
 
 An icon's name is a class, so an app shouldn't style classes of its own with these names: `lock`, `refresh`, `menu`, `calendar`, `phone`, `target` and the
-rest, listed at the end of `index.html`. 1.4.0 added `users shield spark question dumbbell calendar phone bell plug upload target`. For one person, use `person`.
+rest, listed at the end of `index.html`. 1.4.0 added `users shield spark question dumbbell calendar phone bell plug upload target
+home pie savings label wallet screen music flow database globe`. For one person, use `person`.
 
 An app that makes many plain `<button>`s and `<input>`s can put `class="ui-auto"` on `<body>` instead of giving each a class.
 
