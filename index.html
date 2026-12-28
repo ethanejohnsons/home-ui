@@ -28,6 +28,16 @@
     <a href="#type" aria-current="page"><i class="ui-icon file" aria-hidden="true"></i>Type</a><a href="#colour"><i class="ui-icon eye" aria-hidden="true"></i>Colour</a><a href="#buttons"><i class="ui-icon plus" aria-hidden="true"></i>Buttons</a><a href="#forms"><i class="ui-icon edit" aria-hidden="true"></i>Forms</a><a href="#data"><i class="ui-icon table" aria-hidden="true"></i>Data</a><a href="#status"><i class="ui-icon good" aria-hidden="true"></i>Status</a><a href="#icons"><i class="ui-icon image" aria-hidden="true"></i>Icons</a>
   </nav>
   <div class="ui-tools">
+    <button type="button" class="ui-btn icon" popovertarget="more" aria-label="Settings"><i class="ui-icon sliders" aria-hidden="true"></i></button>
+    <div class="ui-menu" id="more" popover>
+      <a href="#type"><i class="ui-icon person" aria-hidden="true"></i>Profile</a>
+      <a href="#data"><i class="ui-icon bell" aria-hidden="true"></i>Reminders</a>
+      <hr>
+      <span class="ui-kicker">This house</span>
+      <a href="#status"><i class="ui-icon users" aria-hidden="true"></i>People</a>
+      <a href="#icons"><i class="ui-icon plug" aria-hidden="true"></i>Connections</a>
+      <button type="button" popovertarget="more" popovertargetaction="hide"><i class="ui-icon upload" aria-hidden="true"></i>A button that closes it</button>
+    </div>
     <button type="button" class="ui-btn quiet ui-theme" aria-label="Switch between light and dark"><i class="ui-icon theme" aria-hidden="true"></i></button>
   </div>
 </header>
@@ -123,7 +133,7 @@
     const d = document.createElement("div"), i = document.createElement("i")
     i.style.background = `var(--${c})`; d.append(i, `--${c}`); $("#swatches").append(d)
   }
-  for (const name of "lock refresh search sliders plus minus x check left right up down arrow edit trash copy link eye table chart person folder folder-open file image film sun moon good warn crit info menu camera pin chat".split(" ")) {
+  for (const name of "lock refresh search sliders plus minus x check left right up down arrow edit trash copy link eye table chart person folder folder-open file image film sun moon good warn crit info menu camera pin chat users shield spark question dumbbell calendar phone bell plug upload target".split(" ")) {
     const s = document.createElement("span"), i = document.createElement("i")
     i.className = `ui-icon ${name}`; s.append(i, name); $("#iconList").append(s)
   }
