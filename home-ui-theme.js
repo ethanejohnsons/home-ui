@@ -1,4 +1,4 @@
-/* home-ui 1.2.2 theme: light, or dark if this browser chose it with a button like
+/* home-ui 1.3.0 theme: light, or dark if this browser chose it with a button like
      <button type="button" class="ui-btn quiet ui-theme" aria-label="Switch between light and dark"><i class="ui-icon theme" aria-hidden="true"></i></button>
    Load it in <head> without defer or type="module", so a dark page never flashes light first. */
 (() => {
@@ -23,6 +23,9 @@
     try { localStorage.setItem(key, theme) } catch { /* as above */ }
     show()
   })
+  // a page drawer (see .ui-nav in home-ui.css) closes once a page is picked, or when the window gets wide enough for the bar
+  document.addEventListener("click", (e) => { if (e.target.closest?.("a")) e.target.closest(".ui-nav:popover-open")?.hidePopover() })
+  matchMedia("(min-width: 761px)").addEventListener("change", () => document.querySelector(".ui-nav:popover-open")?.hidePopover())
   // the same app open in another tab
   addEventListener("storage", (e) => { if (e.key === key) { theme = e.newValue; show() } })
 })()

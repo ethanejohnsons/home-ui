@@ -22,9 +22,10 @@
 </head>
 <body>
 <header class="ui-bar">
+  <button type="button" class="ui-btn icon ui-nav-open" popovertarget="nav" aria-label="Sections"><i class="ui-icon menu" aria-hidden="true"></i></button>
   <a class="ui-brand" href="#">Home UI</a>
-  <nav class="ui-nav" aria-label="Sections">
-    <a href="#type" aria-current="page">Type</a><a href="#colour">Colour</a><a href="#buttons">Buttons</a><a href="#forms">Forms</a><a href="#data">Data</a><a href="#status">Status</a><a href="#icons">Icons</a>
+  <nav class="ui-nav" id="nav" popover aria-label="Sections">
+    <a href="#type" aria-current="page"><i class="ui-icon file" aria-hidden="true"></i>Type</a><a href="#colour"><i class="ui-icon eye" aria-hidden="true"></i>Colour</a><a href="#buttons"><i class="ui-icon plus" aria-hidden="true"></i>Buttons</a><a href="#forms"><i class="ui-icon edit" aria-hidden="true"></i>Forms</a><a href="#data"><i class="ui-icon table" aria-hidden="true"></i>Data</a><a href="#status"><i class="ui-icon good" aria-hidden="true"></i>Status</a><a href="#icons"><i class="ui-icon image" aria-hidden="true"></i>Icons</a>
   </nav>
   <div class="ui-tools">
     <button type="button" class="ui-btn quiet ui-theme" aria-label="Switch between light and dark"><i class="ui-icon theme" aria-hidden="true"></i></button>
@@ -122,7 +123,7 @@
     const d = document.createElement("div"), i = document.createElement("i")
     i.style.background = `var(--${c})`; d.append(i, `--${c}`); $("#swatches").append(d)
   }
-  for (const name of "lock refresh search sliders plus minus x check left right up down arrow edit trash copy link eye table chart person folder folder-open file image film sun moon good warn crit info".split(" ")) {
+  for (const name of "lock refresh search sliders plus minus x check left right up down arrow edit trash copy link eye table chart person folder folder-open file image film sun moon good warn crit info menu camera pin chat".split(" ")) {
     const s = document.createElement("span"), i = document.createElement("i")
     i.className = `ui-icon ${name}`; s.append(i, name); $("#iconList").append(s)
   }
