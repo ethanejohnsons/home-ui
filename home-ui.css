@@ -275,7 +275,7 @@ dialog.ui-dialog:not([open])::backdrop { opacity: 0; }
 .ui-menu[popover]:popover-open { opacity: 1; translate: none; }
 @starting-style { .ui-menu[popover]:popover-open { opacity: 0; translate: 0 -6px; } }
 @supports (top: anchor(bottom)) {
-  .ui-menu[popover] { top: anchor(bottom, 60px); right: anchor(right, 16px); position-try-fallbacks: flip-inline; }
+  .ui-menu[popover] { position-anchor: auto; top: anchor(bottom, 60px); right: anchor(right, 16px); position-try-fallbacks: flip-inline; }
 }
 .ui-toast { position: fixed; z-index: 30; left: 50%; bottom: max(24px, env(safe-area-inset-bottom)); transform: translateX(-50%); max-width: min(520px, 100vw - 32px); padding: 8px 14px; border-radius: var(--radius); background: var(--ink); color: var(--on-ink); font-size: 12.5px; font-weight: 500; box-shadow: var(--pop); transition: opacity .18s ease-out, translate .18s ease-out, display .18s allow-discrete; }
 .ui-toast[hidden] { opacity: 0; translate: 0 8px; }
@@ -283,6 +283,12 @@ dialog.ui-dialog:not([open])::backdrop { opacity: 0; }
 
 /* ---------- small screens ---------- */
 @media (min-width: 761px) and (max-width: 1000px) { .ui-bar { column-gap: 16px; } .ui-nav { gap: 14px; } .ui-nav a:has(> :is(.ui-icon, svg)) { gap: 5px; } }
+@media (min-width: 761px) and (max-width: 860px) {
+  /* room for the pages: the switch is only its icon */
+  .ui-nav { gap: 11px; }
+  .ui-theme:has(.ui-icon) { width: 30px; padding: 0; }
+  .ui-theme:has(.ui-icon)::after { content: none; }
+}
 @media (max-width: 760px) {
   .ui-bar { flex-wrap: wrap; padding: 10px 16px 0; }
   .ui-bar:not(:has(.ui-nav)) { padding-bottom: 10px; }
@@ -310,6 +316,7 @@ dialog.ui-dialog:not([open])::backdrop { opacity: 0; }
   .ui-page { padding: 20px 16px 48px; }
   .ui-card { padding: 16px; }
   h1 { font-size: 28px; }
+  :where(.ui-input, .ui-auto :is(select, textarea, input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="hidden"]))) { min-height: 36px; }
   /* iPhones zoom in on fields with smaller text */
   :where(.ui-input, .ui-auto :is(select, textarea, input)), .ui-field > :is(input, select, textarea) { font-size: 16px; }
 }
