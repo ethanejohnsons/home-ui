@@ -46,7 +46,7 @@ for name, t in ("light", light), ("dark", {**light, **dark}):
         if got < 4.5:
             bad.append(f"{name}: --text on --{level}-bg is {got:.2f}")
 
-versions = {f: re.search(r"home-ui (\d+\.\d+\.\d+)", (here / f).read_text())[1] for f in ("home-ui.css", "home-ui-icons.css", "home-ui-theme.js")}
+versions = {f: re.search(r"home-ui (\d+\.\d+\.\d+)", (here / f).read_text())[1] for f in ("home-ui.css", "home-ui-icons.css", "home-ui-theme.js", "home-ui-sort.js")}
 if len(set(versions.values())) != 1:
     bad.append(f"versions differ: {versions}")
 

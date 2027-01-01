@@ -1,4 +1,4 @@
-/* home-ui 1.4.0 · the shared look of the home apps
+/* home-ui 1.5.0 · the shared look of the home apps
    This may be a copy inside an app. Don't edit a copy: change it in the home-ui repo, then update the copy.
    Everything is in a cascade layer, so an app's own (unlayered) styles always win over it. */
 
@@ -240,6 +240,13 @@ summary:hover { color: var(--text); }
 .ui-list > * { display: flex; align-items: center; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); }
 .ui-list > :last-child { border-bottom: 0; }
 .ui-grow { flex: 1; min-width: 0; }
+/* a list that's put in order by dragging each one's grip. The markup and the script are in home-ui-sort.js. */
+.ui-grip { color: var(--muted); cursor: grab; touch-action: none; }
+.ui-sort.sorting { user-select: none; -webkit-user-select: none; }
+.ui-sort.sorting, .ui-sort.sorting * { cursor: grabbing; }
+.ui-sort.sorting > * { transition: transform .16s ease-out; }
+.ui-sort > .lifted { position: relative; z-index: 2; border-color: transparent; border-radius: 2px; background: var(--panel); box-shadow: 0 0 0 6px var(--panel), 0 2px 14px 6px rgba(0, 0, 0, .16); }
+.ui-sort > .lifted:not(.settling) { transition: none; }
 
 /* ---------- over the page ---------- */
 dialog.ui-dialog { width: min(560px, 100vw - 24px); max-height: calc(100dvh - 40px); padding: 0; border: 0; border-radius: var(--radius-pop); background: var(--panel); color: var(--text); box-shadow: var(--pop); }
