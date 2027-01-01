@@ -1,4 +1,4 @@
-/* home-ui 1.5.0 icons: optional, beside home-ui.css. <i class="ui-icon lock" aria-hidden="true"></i>
+/* home-ui 1.6.0 icons: optional, beside home-ui.css. <i class="ui-icon lock" aria-hidden="true"></i>
    Each takes the text colour. They are data: pictures, so a page with a Content-Security-Policy needs img-src data:.
    All are 24x24 line drawings, 1.7 wide. To add one, copy a line and change the drawing. */
 @layer home-ui {

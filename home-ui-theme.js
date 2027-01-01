@@ -1,4 +1,4 @@
-/* home-ui 1.5.0 theme: light, or dark if this browser chose it with a button like
+/* home-ui 1.6.0 theme: light, or dark if this browser chose it with a button like
      <button type="button" class="ui-btn quiet ui-theme" aria-label="Switch between light and dark"><i class="ui-icon theme" aria-hidden="true"></i></button>
    Load it in <head> without defer or type="module", so a dark page never flashes light first. */
 (() => {

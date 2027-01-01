@@ -1,4 +1,4 @@
-/* home-ui 1.5.0 sort: put a list in order by dragging. Optional, and it needs home-ui.css and the grip icon.
+/* home-ui 1.6.0 sort: put a list in order by dragging. Optional, and it needs home-ui.css and the grip icon.
      <div class="ui-sort">
        <div>First <button type="button" class="ui-btn quiet icon ui-grip" aria-label="Move First"><i class="ui-icon grip" aria-hidden="true"></i></button></div>
        …
