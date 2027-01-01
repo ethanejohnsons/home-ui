@@ -19,6 +19,7 @@
   .icons span { display: flex; align-items: center; gap: 8px; }
 </style>
 <script src="home-ui-theme.js"></script>
+<script src="home-ui-sort.js" defer></script>
 </head>
 <body>
 <header class="ui-bar">
@@ -99,6 +100,9 @@
         <div class="ui-progress"><i style="width:64%"></i></div><div class="ui-progress" style="--fill:var(--series-3)"><i style="width:35%"></i></div>
         <ul class="ui-list"><li><span class="ui-grow">A row in a list</span><span class="ui-tag">tag</span></li><li><span class="ui-grow">Another</span><button class="ui-btn small">Edit</button></li></ul>
       </div>
+      <div class="ui-card stack"><p class="ui-sub">Drag to put in order</p>
+        <ul class="ui-list ui-sort"><li><button type="button" class="ui-btn quiet icon ui-grip" aria-label="Move Prints"><i class="ui-icon grip" aria-hidden="true"></i></button><span class="ui-grow">Prints</span></li><li><button type="button" class="ui-btn quiet icon ui-grip" aria-label="Move Film"><i class="ui-icon grip" aria-hidden="true"></i></button><span class="ui-grow">Film</span></li><li><button type="button" class="ui-btn quiet icon ui-grip" aria-label="Move Scans, which also hold letters and a few postcards from before the war"><i class="ui-icon grip" aria-hidden="true"></i></button><span class="ui-grow">Scans, which also hold letters and a few postcards from before the war</span></li><li><button type="button" class="ui-btn quiet icon ui-grip" aria-label="Move Slides"><i class="ui-icon grip" aria-hidden="true"></i></button><span class="ui-grow">Slides</span></li></ul>
+      </div>
     </div>
   </section>
 
@@ -133,7 +137,7 @@
     const d = document.createElement("div"), i = document.createElement("i")
     i.style.background = `var(--${c})`; d.append(i, `--${c}`); $("#swatches").append(d)
   }
-  for (const name of "lock refresh search sliders plus minus x check left right up down arrow edit trash copy link eye table chart person folder folder-open file image film sun moon good warn crit info menu camera pin chat users shield spark question dumbbell calendar phone bell plug upload target home pie savings label wallet screen music flow database globe".split(" ")) {
+  for (const name of "lock refresh search sliders plus minus x check left right up down arrow edit trash copy link eye table chart person folder folder-open file image film sun moon good warn crit info menu camera pin chat users shield spark question dumbbell calendar phone bell plug upload target home pie savings label wallet screen music flow database globe grip".split(" ")) {
     const s = document.createElement("span"), i = document.createElement("i")
     i.className = `ui-icon ${name}`; s.append(i, name); $("#iconList").append(s)
   }
