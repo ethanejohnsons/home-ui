@@ -1,0 +1,16 @@
+{
+  "name": "home-ui",
+  "version": "1.6.0",
+  "description": "The shared look of the home apps: plain CSS and one small script",
+  "private": true,
+  "type": "module",
+  "repository": "github:ethanejohnsons/home-ui",
+  "files": [
+    "home-ui.css",
+    "home-ui-icons.css",
+    "home-ui-theme.js",
+    "home-ui-sort.js",
+    "vite.js",
+    "vite.d.ts"
+  ]
+}

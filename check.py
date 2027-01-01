@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Checks home-ui.css: text is readable on what it sits on, the demo page has every icon, and versions agree."""
-import re, sys
+"""Checks home-ui.css: text is readable on what it sits on, the demo page shows every part and icon, and versions agree."""
+import json, re, sys
 from pathlib import Path
 
 here = Path(__file__).parent
@@ -49,10 +49,21 @@ for name, t in ("light", light), ("dark", {**light, **dark}):
 versions = {f: re.search(r"home-ui (\d+\.\d+\.\d+)", (here / f).read_text())[1] for f in ("home-ui.css", "home-ui-icons.css", "home-ui-theme.js", "home-ui-sort.js")}
 if len(set(versions.values())) != 1:
     bad.append(f"versions differ: {versions}")
+version = versions["home-ui.css"]
+if json.loads((here / "package.json").read_text())["version"] != version:
+    bad.append(f"package.json should say {version}")
+for v in sorted(set(re.findall(r"\bv(\d+\.\d+\.\d+)", (here / "AGENTS.md").read_text())) - {version}):
+    bad.append(f"AGENTS.md says v{v}, and the files say {version}")
+if re.search(r"^## (\S+)", (here / "CHANGELOG.md").read_text(), re.M)[1] != version:
+    bad.append(f"CHANGELOG.md should start with {version}")
 
+demo = (here / "index.html").read_text()
 names = re.findall(r"^\.ui-icon\.([\w-]+)(?:,.*)? \{ --icon", (here / "home-ui-icons.css").read_text(), re.M)
-if f'"{" ".join(names)}"' not in (here / "index.html").read_text():
+if f'"{" ".join(names)}"' not in demo:
     bad.append(f"the demo page's list of icons should be: {' '.join(names)}")
+for part in sorted(set(re.findall(r"\.(ui-[\w-]+)", re.sub(r"/\*.*?\*/", "", css, flags=re.S)))):
+    if not re.search(rf"(?<![\w-]){part}(?![\w-])", demo):
+        bad.append(f"the demo page doesn't show .{part}")
 
-print("\n".join(bad) or f"home-ui {versions['home-ui.css']}: all good")
+print("\n".join(bad) or f"home-ui {version}: all good")
 sys.exit(bool(bad))

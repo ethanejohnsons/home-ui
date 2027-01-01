@@ -1,5 +1,5 @@
-/* home-ui 1.5.0 · the shared look of the home apps
-   This may be a copy inside an app. Don't edit a copy: change it in the home-ui repo, then update the copy.
+/* home-ui 1.6.0 · the shared look of the home apps
+   Apps get this from the home-ui repo at a version they name. Change it there, then move the app to the new version.
    Everything is in a cascade layer, so an app's own (unlayered) styles always win over it. */
 
 @layer home-ui {
